@@ -1,0 +1,231 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-hind), ui-sans-serif, system-ui, sans-serif;
+  --font-arabic: var(--font-amiri), "Amiri", "Traditional Arabic", serif;
+
+  --color-night-50: #f2f7f4;
+  --color-night-100: #dcebe2;
+  --color-night-200: #b9d7c6;
+  --color-night-300: #8bbba2;
+  --color-night-400: #57997a;
+  --color-night-500: #357d5e;
+  --color-night-600: #25644a;
+  --color-night-700: #1e503c;
+  --color-night-800: #1a4132;
+  --color-night-900: #15362a;
+  --color-night-950: #0a2018;
+
+  --color-gold-100: #faf3dd;
+  --color-gold-200: #f3e5b8;
+  --color-gold-300: #e9d189;
+  --color-gold-400: #ddba55;
+  --color-gold-500: #cda43a;
+  --color-gold-600: #b4882c;
+  --color-gold-700: #916a24;
+  --color-gold-800: #775522;
+  --color-gold-900: #644720;
+
+  --color-cream: #fbf9f4;
+  --color-sand: #f4efe4;
+}
+
+:root {
+  --pattern-opacity: 0.05;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-cream);
+  color: var(--color-night-950);
+}
+
+/* ---------- Islamic geometric pattern ---------- */
+.pattern-islamic {
+  background-image: url("data:image/svg+xml,%3Csvg width='96' height='96' viewBox='0 0 96 96' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%2315362a' stroke-width='1'%3E%3Cpath d='M48 8l10 20 20-10-10 20 20 10-20 10 10 20-20-10-10 20-10-20-20 10 10-20-20-10 20-10-10-20 20 10z'/%3E%3Ccircle cx='48' cy='48' r='14'/%3E%3Ccircle cx='48' cy='48' r='30'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 96px 96px;
+}
+
+.pattern-islamic-light {
+  background-image: url("data:image/svg+xml,%3Csvg width='96' height='96' viewBox='0 0 96 96' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23ffffff' stroke-width='1'%3E%3Cpath d='M48 8l10 20 20-10-10 20 20 10-20 10 10 20-20-10-10 20-10-20-20 10 10-20-20-10 20-10-10-20 20 10z'/%3E%3Ccircle cx='48' cy='48' r='14'/%3E%3Ccircle cx='48' cy='48' r='30'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 96px 96px;
+}
+
+/* ---------- Ornamental divider ---------- */
+.ornament {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--color-gold-500);
+}
+.ornament::before,
+.ornament::after {
+  content: "";
+  height: 1px;
+  flex: 1;
+  background: linear-gradient(
+    to right,
+    transparent,
+    var(--color-gold-400),
+    transparent
+  );
+}
+
+/* ---------- Arabic / Quran text ---------- */
+.quran-text {
+  font-family: var(--font-arabic);
+  direction: rtl;
+  line-height: 2.1;
+  letter-spacing: 0;
+}
+
+/* ---------- Range inputs (audio) ---------- */
+input[type="range"].audio-range {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  border-radius: 9999px;
+  background: linear-gradient(
+    to right,
+    var(--color-gold-400) 0%,
+    var(--color-gold-400) var(--range-progress, 0%),
+    rgba(255, 255, 255, 0.25) var(--range-progress, 0%),
+    rgba(255, 255, 255, 0.25) 100%
+  );
+  outline: none;
+  cursor: pointer;
+}
+input[type="range"].audio-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 13px;
+  height: 13px;
+  border-radius: 9999px;
+  background: var(--color-gold-300);
+  border: 2px solid var(--color-night-900);
+  box-shadow: 0 0 0 3px rgba(221, 186, 85, 0.25);
+  transition: transform 0.15s ease;
+}
+input[type="range"].audio-range::-webkit-slider-thumb:hover {
+  transform: scale(1.2);
+}
+input[type="range"].audio-range::-moz-range-thumb {
+  width: 13px;
+  height: 13px;
+  border-radius: 9999px;
+  background: var(--color-gold-300);
+  border: 2px solid var(--color-night-900);
+}
+
+/* ---------- Scrollbar ---------- */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-sand);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-night-300);
+  border-radius: 9999px;
+  border: 2px solid var(--color-sand);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-night-500);
+}
+
+/* ---------- Animations ---------- */
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.animate-fade-up {
+  animation: fade-up 0.6s ease both;
+}
+
+@keyframes slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.animate-slide-up {
+  animation: slide-up 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes pulse-soft {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.55;
+  }
+}
+.animate-pulse-soft {
+  animation: pulse-soft 1.6s ease-in-out infinite;
+}
+
+@keyframes spin-slow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.animate-spin-slow {
+  animation: spin-slow 14s linear infinite;
+}
+
+/* equalizer bars */
+@keyframes eq {
+  0%,
+  100% {
+    transform: scaleY(0.3);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+.eq-bar {
+  transform-origin: bottom;
+  animation: eq 0.9s ease-in-out infinite;
+}
+
+/* ---------- Cards ---------- */
+.card {
+  background: #ffffff;
+  border: 1px solid var(--color-night-100);
+  border-radius: 1rem;
+  box-shadow: 0 1px 2px rgba(10, 32, 24, 0.04), 0 8px 24px -12px rgba(10, 32, 24, 0.12);
+}
+.card-hover {
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+.card-hover:hover {
+  transform: translateY(-3px);
+  border-color: var(--color-gold-300);
+  box-shadow: 0 2px 4px rgba(10, 32, 24, 0.05), 0 18px 36px -14px rgba(10, 32, 24, 0.22);
+}
+
+/* focus */
+:focus-visible {
+  outline: 2px solid var(--color-gold-500);
+  outline-offset: 2px;
+}
+
+::selection {
+  background: var(--color-gold-200);
+  color: var(--color-night-900);
+}
